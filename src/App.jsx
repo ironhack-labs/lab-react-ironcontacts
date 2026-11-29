@@ -3,23 +3,33 @@ import contacts from "./contacts.json"
 import { useState } from "react";
 
 function App() {
-  const [firstFiveContacts, setFirstFiveContacts] = useState(contacts.slice(0, 5))
+  const [displayedContacts, setDisplayedContacts] = useState(contacts.slice(0, 5))
+
+  const addNewContact = () => {
+    const randomNumber = Math.floor(Math.random() * (contacts.length - 4 + 1) + 4)
+    const newContact = contacts[randomNumber]
+    if(!displayedContacts.contains(newContact)){
+      setDisplayedContacts([...displayedContacts, newContact])
+    }
+
+  }
 
   return (
     <div className="App">
       <h1>LAB | React IronContacts</h1>
+      <button onClick={addNewContact}>Add random contact</button>
       <table>
         <thead>
           <tr>
             <th>Picture</th>
             <th>Name</th>
             <th>Popularity</th>
-            <th>Won Oscar</th>
-            <th>Won Emmy</th>
+            <th>Won an Oscar</th>
+            <th>Won an Emmy</th>
           </tr>
         </thead>
         <tbody>
-          {firstFiveContacts.map(contact => {
+          {displayedContacts.map(contact => {
             return(
               <tr key={contact.id}>
                 <td><img className="images" src={contact.pictureUrl}></img></td>
