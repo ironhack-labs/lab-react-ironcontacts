@@ -9,7 +9,7 @@ function App() {
     const remainingContacts = contacts.filter(contact => {
       return !displayedContacts.some(displayedContact => displayedContact.id === contact.id)
     })
-    console.log(remainingContacts)
+
     const randomNumber = Math.floor(Math.random() * remainingContacts.length)
     const newContact = remainingContacts[randomNumber]
     if(remainingContacts.length === 0) return
@@ -66,8 +66,8 @@ function App() {
                 <td><img className="images" src={contact.pictureUrl}></img></td>
                 <td><p>{contact.name}</p></td>
                 <td><p>{(contact.popularity).toFixed(2)}</p></td>
-                <td><p>{contact.wonOscar && "🏆"}</p></td>
-                <td><p>{contact.wonEmmy && "🌟"}</p></td>
+                <td>{contact.wonOscar && "🏆"}</td>
+                <td>{contact.wonEmmy && "🌟"}</td>
                 <td><button onClick={() => handleDelete(contact.id)}>Delete</button></td>
               </tr>
             )
