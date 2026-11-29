@@ -6,12 +6,14 @@ function App() {
   const [displayedContacts, setDisplayedContacts] = useState(contacts.slice(0, 5))
 
   const addNewContact = () => {
-    const randomNumber = Math.floor(Math.random() * (contacts.length - 4 + 1) + 4)
-    const newContact = contacts[randomNumber]
-    if(!displayedContacts.contains(newContact)){
-      setDisplayedContacts([...displayedContacts, newContact])
-    }
-
+    const remainingContacts = contacts.filter(contact => {
+      return !displayedContacts.some(displayedContact => displayedContact.id === contact.id)
+    })
+    console.log(remainingContacts)
+    const randomNumber = Math.floor(Math.random() * remainingContacts.length)
+    const newContact = remainingContacts[randomNumber]
+    if(remainingContacts.length === 0) return
+    setDisplayedContacts([...displayedContacts, newContact])
   }
 
   return (
