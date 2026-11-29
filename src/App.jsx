@@ -16,10 +16,38 @@ function App() {
     setDisplayedContacts([...displayedContacts, newContact])
   }
 
+  const sortByName = () => {
+    const sortedContacts = [...displayedContacts]
+    sortedContacts.sort((a, b) => {
+      if(a.name < b.name){
+        return -1
+      }
+      if(a.name > b.name){
+        return 1
+      }
+
+      return 0
+    })
+
+    setDisplayedContacts(sortedContacts)
+  }
+
+  const sortByPopularity = () => {
+    const sortedContacts = [...displayedContacts]
+    sortedContacts.sort((a , b) => b.popularity - a.popularity)
+    setDisplayedContacts(sortedContacts)
+  }
+
+  const handleDelete = (id) => {
+    setDisplayedContacts(displayedContacts.filter(contact => id !== contact.id))
+  }
+
   return (
     <div className="App">
       <h1>LAB | React IronContacts</h1>
       <button onClick={addNewContact}>Add random contact</button>
+      <button onClick={sortByName}>Sort by name</button>
+      <button onClick={sortByPopularity}>Sort by Popularity</button>
       <table>
         <thead>
           <tr>
@@ -28,6 +56,7 @@ function App() {
             <th>Popularity</th>
             <th>Won an Oscar</th>
             <th>Won an Emmy</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -39,6 +68,7 @@ function App() {
                 <td><p>{(contact.popularity).toFixed(2)}</p></td>
                 <td><p>{contact.wonOscar && "🏆"}</p></td>
                 <td><p>{contact.wonEmmy && "🌟"}</p></td>
+                <td><button onClick={() => handleDelete(contact.id)}>Delete</button></td>
               </tr>
             )
           }
