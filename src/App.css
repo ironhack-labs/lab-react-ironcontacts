@@ -18,6 +18,11 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
+.contact-img{
+  width: 70px;
+  height: 100px;
+}
+
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
