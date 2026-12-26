@@ -52,36 +52,38 @@ function App() {
   return (
     <div className="App">
       <h1>LAB | React IronContacts</h1>
-      <button onClick={handleAddContact}>Add Random Contact</button>
+      <button className="add-contact" onClick={handleAddContact}>Add Random Contact</button>
       <button onClick={handleSortName}>Sort by Name</button>
       <button onClick={handleSortPopularity}>Sort by Popularity</button>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Picture</th>
-            <th>Name</th>
-            <th>Popularity</th>
-            <th>Won an Oscar</th>
-            <th>Won an Emmy</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {contacts.map((contact) => {
-            return <tr key={contact.id}>
-              <td><img src={contact.pictureUrl} alt={contact.name} width="60"/></td>
-              <td><span>{contact.name}</span></td>
-              <td><span>{contact.popularity}</span></td>
-              <td>{contact.wonOscar ? '🏆' : '' }</td>
-              <td>{contact.wonEmmy ? '🌟' : '' }</td>
-              <td>
-                <button onClick={() => handleDeleteContact(contact.id)}>Delete</button>
-              </td>
+      
+      <div className="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Picture</th>
+              <th>Name</th>
+              <th>Popularity</th>
+              <th>Won an Oscar</th>
+              <th>Won an Emmy</th>
+              <th>Actions</th>
             </tr>
-          })}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {contacts.map((contact) => {
+              return <tr key={contact.id}>
+                <td><img src={contact.pictureUrl} alt={contact.name} width="60"/></td>
+                <td><span>{contact.name}</span></td>
+                <td><span>{contact.popularity}</span></td>
+                <td>{contact.wonOscar ? '🏆' : '' }</td>
+                <td>{contact.wonEmmy ? '🌟' : '' }</td>
+                <td>
+                  <button onClick={() => handleDeleteContact(contact.id)}>Delete</button>
+                </td>
+              </tr>
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

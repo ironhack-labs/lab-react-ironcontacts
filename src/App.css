@@ -1,42 +1,156 @@
-#root {
-  max-width: 1280px;
+.App {
+  --accent: #bca0ff;
+  --gold: #eac77a;
+  --surface: #1c1c28;
+  --border: #333342;
+  --muted: #a4a4b8;
+
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 60px 24px;
+}
+
+/* Heading */
+
+.App h1 {
+  margin: 0 0 32px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+}
+
+/* Buttons */
+
+.App button {
+  padding: 10px 18px;
+  margin: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: #f5f5fa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.App button:hover {
+  background: #383047;
+  transform: translateY(-2px);
+}
+
+.App button:active {
+  transform: translateY(0);
+}
+
+.App button.add-contact {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #171124;
+}
+
+.App button.add-contact:hover {
+  background: #d5c2ff;
+}
+
+/* Table */
+
+.App table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.App th {
+  padding: 20px 16px;
+  background: #242432;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.App td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.App tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.App tbody tr:hover {
+  background: #272735;
+}
+
+/* Contact details */
+
+.App td img {
+  display: block;
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.App td:nth-child(2) {
+  font-weight: 600;
+}
+
+.App td:nth-child(3) {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.App td:nth-child(4),
+.App td:nth-child(5) {
   text-align: center;
+  font-size: 1.3rem;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Delete */
+
+.App td button {
+  background: #39232f;
+  border-color: #593343;
+  color: #ffa0ad;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.App td button:hover {
+  background: #593343;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .App {
+    padding: 32px 16px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  .App table {
+    min-width: 640px;
+  }
+
+  .App td,
+  .App th {
+    padding: 12px;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (prefers-reduced-motion: reduce) {
+  .App button {
+    transition: none;
+    transform: none;
   }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
